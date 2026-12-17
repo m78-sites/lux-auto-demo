@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LUX AUTO – машины с пробегом: Кизилюрт, Махачкала, Хасавюрт</title>
+<meta name="description" content="Машины трёх площадок LUX AUTO в Дагестане. Цена в каждой карточке, рядом средняя по рынку. Выкуп, обмен, комиссия 2%. Демо-версия.">
+<meta name="theme-color" content="#0e0f11">
+<meta property="og:title" content="LUX AUTO – машины трёх площадок"><meta property="og:description" content="Цена в каждой карточке, рядом средняя по рынку"><meta property="og:image" content="https://m78-sites.github.io/lux-auto-demo/img/og.jpg"><meta property="og:type" content="website">
+<link rel="icon" href="img/icon-192.png"><link rel="apple-touch-icon" href="img/icon-192.png"><link rel="manifest" href="app.webmanifest">
+<link rel="preload" href="fonts/montserrat-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css"><link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top"><div class="bar">
+  <a class="logo" href="#top" aria-label="LUX AUTO, на главную"><img src="img/lux-dark.svg" alt="LUX AUTO" width="92" height="34"></a>
+  <nav aria-label="Разделы"><a href="#cars">Машины</a><a href="#sell">Продать</a><a href="#order">Под заказ</a><a href="#partners">Партнёрам</a><a href="#lots">Площадки</a></nav>
+  <button class="ib" id="favb" aria-label="Избранные машины"></button>
+  <button class="ib wa" id="wab" aria-label="Написать в WhatsApp"></button>
+  <button class="ib mb" id="menub" aria-label="Меню"></button>
+</div></header>
+
+<main id="top">
+<p class="demo" style="padding-top:74px">Демо. Часть цифр для примера</p>
+<section class="hero" style="padding-top:26px">
+  <svg class="swoosh" viewBox="20 20 1610 330" aria-hidden="true"><use href="#sw"/></svg>
+  <div class="w hero-t">
+    <div><span class="sign" aria-label="LUX AUTO"><b>LUX</b><i>_AUTO</i></span></div>
+    <h1>Машины трёх площадок</h1>
+    <p>Кизилюрт, Махачкала, Хасавюрт. Рядом с ценой зачёркнута средняя по рынку.</p>
+  </div>
+  <div class="reel" id="reel" tabindex="0" aria-label="Машины в наличии, листайте в сторону"></div>
+  <div class="w">
+    <div class="reel-nav"><div class="prog"><i></i></div><button class="rb" id="pv" aria-label="Назад"></button><button class="rb" id="nx" aria-label="Дальше"></button></div>
+    <div class="cta2"><a class="btn red" href="#cars">Все машины</a><a class="btn gl" href="#sell">Продать свою</a></div>
+    <div class="facts" id="facts"></div>
+  </div>
+</section>
+
+<section class="sec light" id="cars"><div class="w">
+  <div class="sec-h"><h2>В наличии сейчас</h2><p>Машину добавляет менеджер площадки с телефона. Продали, и она сразу уходит из списка.</p></div>
+  <label class="srch"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="q" type="search" placeholder="Камри, гелик, до 2 млн" aria-label="Поиск машины" autocomplete="off"></label>
+  <div class="chips" id="chips"></div>
+  <div class="cnt"><span id="cnt" aria-live="polite"></span><select id="sort" aria-label="Порядок"><option value="new">Сначала новые</option><option value="save">Выгоднее рынка</option><option value="up">Дешевле</option><option value="down">Дороже</option></select></div>
+  <div class="grid" id="grid"></div><p style="font-size:14px;color:var(--inkm);margin-top:14px">* Рыночная цена для примера. Без звёздочки – посчитана по объявлениям 17.12.2026. Машины на номерах Кыргызстана с рынком не сравниваем: учёт в России для них оплачивается отдельно.</p><div class="more" id="more"></div>
+</div></section>
+
+<section class="sec" id="sell"><div class="w">
+  <div class="sec-h"><h2>Продать свою машину</h2><p>Два способа. Подвиньте цену и сразу увидите, сколько получите на руки.</p></div>
+  <div class="sell">
+    <div class="box" id="calc"></div>
+    <div class="box"><h3 style="margin-bottom:20px">Как это проходит</h3><ol class="steps">
+      <li><b>Пришлите 4 фото, пробег и цену</b><span>Форма на сайте или WhatsApp. Займёт пару минут.</span></li>
+      <li><b>Получите ответ</b><span>Али видит заявку у себя в телефоне: берём сразу, ставим на комиссию или честно говорим «нет».</span></li>
+      <li><b>Следите по ссылке</b><span>Отдали на комиссию и видите просмотры, звонки и показы своей машины. Звонить и спрашивать не нужно.</span></li></ol>
+      <button class="btn red wide" id="sellb">Отправить машину на оценку</button>
+      <button class="btn gl wide" id="ownb" style="margin-top:10px">Кабинет хозяина машины</button>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec light" id="order"><div class="w">
+  <div class="sec-h"><h2>Машина под заказ</h2><p>Нет нужной на площадке: найдём или привезём. Сначала полная сумма со всеми платежами, потом решение.</p></div>
+  <div class="trio" id="orderc"></div>
+</div></section>
+
+<section class="sec" id="sold"><div class="w"><div class="sec-h"><h2>Недавно продали</h2></div><div class="soldrow" id="soldr"></div></div></section>
+
+<section class="sec" id="partners" style="padding-top:0"><div class="w">
+  <div class="sec-h"><h2>Мойка, шиномонтаж, детейлинг, СТО</h2><p>Имя «Люкс» пошло с мойки и шиномонтажа, где Али начинал. С такими местами LUX AUTO работает как со своими.</p></div>
+  <div class="trio" id="prt"></div>
+  <div class="cta2"><button class="btn red" id="prtb">Стать партнёром</button><button class="btn gl" id="qrb">Что увидит клиент по QR</button></div>
+</div></section>
+
+<section class="sec light" id="lots"><div class="w"><div class="sec-h"><h2>Три площадки</h2></div><div class="trio" id="lotc"></div></div></section>
+</main>
+
+<footer class="w foot"><span>LUX AUTO. Выкуп, продажа, комиссия, обмен. Демо-версия: цены с обложек роликов настоящие, остальные цифры и партнёры для примера. </span><button id="reset">Сбросить демо к началу</button><span>Сделано в М78. Telegram <a href="https://t.me/Labazan78">@Labazan78</a></span></footer>
+<div class="carpage" id="cp" hidden></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="sw" fill="#fff"><path d="M38 345C45.0 337.0 59.7 314.3 80.0 297.0C100.3 279.7 133.3 256.2 160.0 241.0C186.7 225.8 213.3 215.3 240.0 206.0C266.7 196.7 293.3 190.2 320.0 185.0C346.7 179.8 373.3 177.0 400.0 175.0C426.7 173.0 453.3 172.8 480.0 173.0C506.7 173.2 533.3 174.7 560.0 176.0C586.7 177.3 613.3 179.2 640.0 181.0C666.7 182.8 693.3 185.1 720.0 187.0C746.7 188.9 773.3 190.7 800.0 192.5C826.7 194.3 853.3 196.8 880.0 198.0C906.7 199.2 933.3 200.2 960.0 200.0C986.7 199.8 1013.3 198.9 1040.0 197.0C1066.7 195.1 1093.3 192.3 1120.0 188.5C1146.7 184.7 1170.0 181.6 1200.0 174.0C1230.0 166.4 1283.3 148.2 1300.0 143.0L1300 143C1283.3 149.7 1230.0 173.2 1200.0 183.0C1170.0 192.8 1146.7 196.7 1120.0 202.0C1093.3 207.3 1066.7 211.6 1040.0 215.0C1013.3 218.4 986.7 220.6 960.0 222.5C933.3 224.4 906.7 225.8 880.0 226.5C853.3 227.2 826.7 227.2 800.0 227.0C773.3 226.8 746.7 225.9 720.0 225.0C693.3 224.1 666.7 222.7 640.0 221.5C613.3 220.3 586.7 218.9 560.0 218.0C533.3 217.1 506.7 216.2 480.0 216.0C453.3 215.8 426.7 216.1 400.0 217.0C373.3 217.9 346.7 218.8 320.0 221.5C293.3 224.2 266.7 226.9 240.0 233.0C213.3 239.1 186.7 245.5 160.0 258.0C133.3 270.5 100.3 293.5 80.0 308.0C59.7 322.5 45.0 338.8 38.0 345.0Z"/><path d="M606 182C611.7 177.0 621.0 165.0 640.0 152.0C659.0 139.0 693.3 117.5 720.0 104.0C746.7 90.5 773.3 80.1 800.0 71.0C826.7 61.9 853.3 54.9 880.0 49.5C906.7 44.1 933.3 40.8 960.0 38.5C986.7 36.2 1013.3 35.7 1040.0 36.0C1066.7 36.3 1093.3 38.0 1120.0 40.5C1146.7 43.0 1173.3 47.0 1200.0 51.0C1226.7 55.0 1253.3 59.5 1280.0 64.5C1306.7 69.5 1333.3 75.3 1360.0 81.0C1386.7 86.7 1413.3 93.5 1440.0 98.5C1466.7 103.5 1500.0 108.8 1520.0 111.0C1540.0 113.2 1546.7 112.7 1560.0 112.0C1573.3 111.3 1593.3 107.8 1600.0 107.0C1608 140 1609 180 1602 218 C1597 252 1588 284 1574 313 C1581 270 1588 235 1588 200 C1588 180 1587 162 1584 146C1573.3 145.6 1544.0 145.3 1520.0 143.5C1496.0 141.7 1466.7 139.1 1440.0 135.0C1413.3 130.9 1386.7 125.3 1360.0 119.0C1333.3 112.7 1306.7 103.9 1280.0 97.0C1253.3 90.1 1226.7 82.7 1200.0 77.5C1173.3 72.3 1146.7 68.8 1120.0 66.0C1093.3 63.2 1066.7 61.5 1040.0 61.0C1013.3 60.5 986.7 61.2 960.0 63.0C933.3 64.8 906.7 67.7 880.0 72.0C853.3 76.3 826.7 81.2 800.0 89.0C773.3 96.8 743.3 108.5 720.0 119.0C696.7 129.5 675.3 141.5 660.0 152.0C644.7 162.5 633.3 177.0 628.0 182.0Z"/><path d="M660 184C670.0 178.0 696.7 159.3 720.0 148.0C743.3 136.7 773.3 124.8 800.0 116.0C826.7 107.2 853.3 100.2 880.0 95.0C906.7 89.8 933.3 86.9 960.0 85.0C986.7 83.1 1013.3 82.8 1040.0 83.5C1066.7 84.2 1091.3 85.6 1120.0 89.5C1148.7 93.4 1196.7 104.1 1212.0 107.0L1212 107C1196.7 105.3 1148.7 99.3 1120.0 97.0C1091.3 94.7 1066.7 92.9 1040.0 93.0C1013.3 93.1 986.7 94.7 960.0 97.5C933.3 100.3 906.7 104.1 880.0 110.0C853.3 115.9 826.7 123.3 800.0 133.0C773.3 142.7 737.7 158.8 720.0 168.0C702.3 177.2 698.3 184.7 694.0 188.0Z"/><path d="M734 190C745.0 185.0 775.7 168.9 800.0 160.0C824.3 151.1 853.3 142.7 880.0 136.5C906.7 130.3 928.0 125.5 960.0 123.0C992.0 120.5 1053.3 121.8 1072.0 121.5L1072 121.5C1053.3 123.3 992.0 128.1 960.0 132.5C928.0 136.9 906.7 141.1 880.0 148.0C853.3 154.9 818.7 166.7 800.0 174.0C781.3 181.3 773.3 189.0 768.0 192.0Z"/><path d="M95 331C105.8 324.2 135.8 301.0 160.0 290.0C184.2 279.0 210.0 272.1 240.0 265.0C270.0 257.9 306.7 251.2 340.0 247.5C373.3 243.8 406.7 243.2 440.0 243.0C473.3 242.8 506.7 244.8 540.0 246.5C573.3 248.2 606.7 251.5 640.0 253.5C673.3 255.5 706.7 257.3 740.0 258.5C773.3 259.7 806.7 260.0 840.0 260.5C873.3 261.0 906.7 261.3 940.0 261.5C973.3 261.7 1006.7 261.6 1040.0 261.5C1073.3 261.4 1106.7 261.3 1140.0 261.0C1173.3 260.7 1206.7 260.7 1240.0 259.5C1273.3 258.3 1306.7 256.3 1340.0 254.0C1373.3 251.7 1409.0 248.5 1440.0 245.5C1471.0 242.5 1511.7 237.6 1526.0 236.0L1526 236C1511.7 238.4 1471.0 246.2 1440.0 250.5C1409.0 254.8 1373.3 258.6 1340.0 262.0C1306.7 265.4 1273.3 268.4 1240.0 271.0C1206.7 273.6 1173.3 275.6 1140.0 277.5C1106.7 279.4 1073.3 281.2 1040.0 282.5C1006.7 283.8 973.3 284.5 940.0 285.0C906.7 285.5 873.3 285.7 840.0 285.5C806.7 285.3 773.3 284.9 740.0 284.0C706.7 283.1 673.3 282.0 640.0 280.0C606.7 278.0 573.3 274.3 540.0 272.0C506.7 269.7 473.3 266.8 440.0 266.0C406.7 265.2 373.3 265.0 340.0 267.0C306.7 269.0 270.0 272.3 240.0 278.0C210.0 283.7 184.2 292.2 160.0 301.0C135.8 309.8 105.8 326.0 95.0 331.0Z"/></g></defs></svg>
+<script src="js/qrcode.js"></script><script src="js/data.js"></script><script src="js/store.js"></script><script src="js/shop.js"></script>
+</body></html>
