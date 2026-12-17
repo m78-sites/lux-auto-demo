@@ -24,7 +24,7 @@
       '<div class="pn"><div class="hd"><h2>На площадке</h2><span>'+a.length+' '+plural(a.length,'машина','машины','машин')+'</span></div><p class="hint">Сверху те, что стоят дольше всех. Зелёный: до 30 дней, жёлтый: 30–44, красный: от 45.</p><div>'+a.map(row).join('')+'</div></div>';
   }
   function row(c){
-    return '<div class="rowc"><div class="im" style="background-image:url(\''+img(c)+'\')"></div><div><b>'+esc(c.name)+', '+c.year+'</b><div class="p">'+rub(c.price)+(c.save?'<s>'+rub(c.market)+'</s>':'')+'</div><small>'+dz(c.days)+' '+OWN[c.own]+(c.hold?', бронь':'')+(c.ask?', ждёт ответа Али':'')+'</small><div class="acts"><button class="r" data-a="sold" data-id="'+c.id+'">Продана</button><button data-a="price" data-id="'+c.id+'">Изменить цену</button><button data-a="more" data-id="'+c.id+'">Ещё</button></div></div></div>';
+    return '<div class="rowc"><div class="im" style="background-image:url(\''+img(c)+'\')"></div><div><b>'+esc(c.name)+', '+c.year+'</b><div class="p">'+rub(c.price)+(c.save?'<s>'+rub(c.market)+'</s>':'')+'</div><small>'+dz(c.days)+' '+OWN[c.own]+(c.hold?', бронь':'')+(c.ask?', ждёт ответа Али':'')+'</small></div><div class="acts"><button class="r" data-a="sold" data-id="'+c.id+'">Продана</button><button data-a="price" data-id="'+c.id+'">Изменить цену</button><button data-a="more" data-id="'+c.id+'">Ещё</button></div></div>';
   }
   function vSold(){
     var s=DB.sales().filter(function(x){ return x.lot===lot&&x.d<31; }), sum=s.reduce(function(a,x){ return a+x.sold; },0);

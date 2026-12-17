@@ -12,7 +12,7 @@
   function cars(){
     return S.add.concat(D.cars).map(function(c){
       var r=Object.assign({},c,S.patch[c.id]||{}); r.name=r.brand+' '+r.model;
-      var mk=D.market[r.id]; if(r.market==null){ r.market=mk?mk[0]:0; r.mn=mk?mk[1]:0; }
+      var mk=D.market[r.id]; if(r.market==null){ r.market=mk&&mk[1]?mk[0]:0; r.mn=mk?mk[1]:0; }
       r.save = r.acc!=='kg' && r.market && r.market>r.price*1.015 ? r.market-r.price : 0;
       r.star = r.save && !r.mn && !r.isNew ? '*' : '';
       r.kpp = r.kpp || D.kpp[r.id] || 'Автомат'; r.fuel = r.fuel || fuel(r.eng);
