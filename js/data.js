@@ -31,7 +31,7 @@ window.LUX = {
     {id:'lx570', brand:'Lexus', model:'LX 570', year:2013, km:189000, eng:'5.7 бензин, 367 л.с.', price:4430000, rp:1, lot:'has', own:'com', days:38, leads:11, shows:2, acc:'rf', body:'Внедорожник'},
     {id:'s580', brand:'Mercedes-Benz', model:'S 580 Long', year:2022, km:39000, eng:'4.0 бензин, 503 л.с.', price:11890000, rp:1, lot:'has', own:'com', days:52, leads:8, shows:1, acc:'rf', body:'Седан'},
     {id:'niva', brand:'Lada', model:'Niva Legend', year:2023, km:31000, eng:'1.7 бензин, 83 л.с.', price:720000, lot:'has', own:'own', days:7, leads:19, shows:3, acc:'rf', body:'Внедорожник'},
-    {id:'gls', brand:'Mercedes-Benz', model:'GLS', year:2019, km:74000, eng:'3.0 дизель, 330 л.с.', price:7900000, lot:'mhk', own:'com', days:21, leads:13, shows:1, acc:'rf', body:'Внедорожник'},
+    {id:'gls', brand:'Mercedes-Benz', model:'GLS 63 AMG', year:2019, km:74000, eng:'4.0 бензин, 612 л.с.', price:10900000, lot:'mhk', own:'com', days:21, leads:13, shows:1, acc:'rf', body:'Внедорожник'},
     {id:'lc300', brand:'Toyota', model:'Land Cruiser 300', year:2021, km:68000, eng:'3.5 бензин, 415 л.с.', price:7200000, lot:'mhk', own:'own', days:13, leads:23, shows:3, acc:'rf', body:'Внедорожник'},
     {id:'bmw3', brand:'BMW', model:'3 серии', year:2023, km:42000, eng:'2.0 бензин, 184 л.с.', price:2790000, lot:'mhk', own:'own', days:18, leads:15, shows:2, acc:'rf', body:'Седан'},
     {id:'cayenne', brand:'Porsche', model:'Cayenne', year:2016, km:139000, eng:'3.6 бензин, 300 л.с.', price:2950000, lot:'mhk', own:'own', days:41, leads:10, shows:1, acc:'rf', body:'Внедорожник'},
@@ -42,8 +42,42 @@ window.LUX = {
     {id:'sportage', brand:'Kia', model:'Sportage', year:2024, km:24000, eng:'2.0 бензин, 150 л.с.', price:2590000, rp:1, lot:'has', own:'com', sold:2560000, soldAgo:4, days:9, leads:18, shows:2, acc:'rf', body:'Кроссовер', src:'Мойка «Блеск»'}
   ],
   /* средняя цена по объявлениям; заполняет скрипт */
-  market: {"glc": [3020000, 23], "g400": [14000000, 7], "x7r": [13000000, 3], "optima": [1850000, 9], "macan": [2800000, 4], "niva": [810000, 9], "bmw3": [3000000, 3], "camry": [2740000, 4], "lx570": [4250000, 3], "rr": [8800000, 0], "s450": [7500000, 0], "bmw5": [4200000, 0], "s580": [13950000, 0], "gls": [8600000, 0], "lc300": [7600000, 0], "cayenne": [3250000, 0], "elantra": [1500000, 0], "amg": [10800000, 0], "w212": [1950000, 0], "aion": [1950000, 0]},
+  market: {"glc": [3020000, 23], "g400": [14000000, 7], "x7r": [13000000, 3], "optima": [1850000, 9], "macan": [2725000, 4], "niva": [810000, 9], "bmw3": [3000000, 3], "camry": [2740000, 4], "lx570": [4250000, 3], "rr": [7200000, 3], "s450": [7500000, 0], "bmw5": [4200000, 0], "s580": [13000000, 0], "gls": [12000000, 0], "lc300": [7600000, 0], "cayenne": [3250000, 0], "elantra": [1500000, 0], "amg": [10800000, 0], "w212": [1950000, 0], "aion": [1950000, 0]},
   ref: [{m:'camry',y:[2019,2021],v:2740000},{m:'optima',y:[2018,2020],v:1850000},{m:'glc',y:[2016,2019],v:3020000},{m:'macan',y:[2016,2018],v:2800000},{m:'g.?400|g-класс',y:[2020,2022],v:14000000},{m:'e-класс',y:[2020,2022],v:4940000},{m:'niva',y:[2022,2024],v:810000},{m:'3 серии',y:[2022,2024],v:3000000},{m:'x7',y:[2023,2024],v:13000000}],
+  /* коробка там, где не автомат */
+  kpp: {niva:'Механика', uniz:'Робот', macan:'Робот'},
+  /* продажи за месяц по точкам: пример для экрана Али. d – сколько дней назад */
+  sales: [
+    {lot:'kiz',n:'Mercedes-Benz S 500 W222, 2014',list:4200000,sold:4100000,buy:3650000,cost:80000,own:'own',src:'Instagram',d:1},
+    {lot:'kiz',n:'Toyota Camry, 2019',list:2690000,sold:2650000,buy:2380000,cost:35000,own:'own',src:'WhatsApp',d:3},
+    {lot:'kiz',n:'Kia Rio, 2020',list:1390000,sold:1360000,buy:1190000,cost:25000,own:'own',src:'С улицы',d:5},
+    {lot:'kiz',n:'Lada Vesta, 2021',list:1180000,sold:1180000,buy:0,cost:0,own:'com',src:'Instagram',d:6},
+    {lot:'kiz',n:'Hyundai Tucson, 2021',list:2890000,sold:2840000,buy:2560000,cost:40000,own:'own',src:'Шиномонтаж «Пит-стоп»',d:9},
+    {lot:'kiz',n:'Mercedes-Benz G 63, 2019',list:14900000,sold:14500000,buy:0,cost:0,own:'com',src:'Instagram',d:12},
+    {lot:'kiz',n:'Geely Monjaro, 2024',list:3450000,sold:3400000,buy:3080000,cost:20000,own:'own',src:'Instagram',d:16},
+    {lot:'kiz',n:'Toyota RAV4, 2020',list:3150000,sold:3100000,buy:2790000,cost:45000,own:'own',src:'WhatsApp',d:21},
+    {lot:'kiz',n:'Kia K5, 2021',list:2490000,sold:2450000,buy:2200000,cost:30000,own:'own',src:'Сайт',d:27},
+    {lot:'mhk',n:'Lexus ES 250, 2019',list:3190000,sold:3150000,buy:2850000,cost:40000,own:'own',src:'Instagram',d:0},
+    {lot:'mhk',n:'Porsche Cayenne, 2015',list:3290000,sold:3200000,buy:0,cost:0,own:'com',src:'Instagram',d:7},
+    {lot:'mhk',n:'BMW X5, 2019',list:4890000,sold:4800000,buy:4350000,cost:60000,own:'own',src:'WhatsApp',d:11},
+    {lot:'mhk',n:'Toyota Land Cruiser Prado, 2018',list:4250000,sold:4200000,buy:3820000,cost:50000,own:'own',src:'Мойка «Блеск»',d:15},
+    {lot:'mhk',n:'Mercedes-Benz E 200, 2018',list:2890000,sold:2850000,buy:0,cost:0,own:'com',src:'Сайт',d:20},
+    {lot:'mhk',n:'Hyundai Sonata, 2020',list:2290000,sold:2250000,buy:2010000,cost:30000,own:'own',src:'С улицы',d:25},
+    {lot:'has',n:'Changan CS75 Plus, 2025',list:1470000,sold:1470000,buy:1330000,cost:15000,own:'own',src:'WhatsApp',d:2},
+    {lot:'has',n:'Kia Sportage, 2024',list:2590000,sold:2560000,buy:0,cost:0,own:'com',src:'Мойка «Блеск»',d:4},
+    {lot:'has',n:'Lada Granta, 2022',list:790000,sold:780000,buy:680000,cost:12000,own:'own',src:'С улицы',d:0},
+    {lot:'has',n:'Haval Jolion, 2023',list:1890000,sold:1860000,buy:1660000,cost:20000,own:'own',src:'Instagram',d:6},
+    {lot:'has',n:'Chery Tiggo 7 Pro, 2023',list:2050000,sold:2020000,buy:1800000,cost:20000,own:'own',src:'Instagram',d:8},
+    {lot:'has',n:'Toyota Camry, 2018',list:2390000,sold:2350000,buy:2120000,cost:30000,own:'own',src:'WhatsApp',d:10},
+    {lot:'has',n:'Hyundai Solaris, 2019',list:1150000,sold:1130000,buy:990000,cost:18000,own:'own',src:'СТО «Мотор»',d:13},
+    {lot:'has',n:'Lada Niva Legend, 2023',list:820000,sold:810000,buy:700000,cost:10000,own:'own',src:'С улицы',d:14},
+    {lot:'has',n:'Kia Rio, 2019',list:1250000,sold:1230000,buy:1080000,cost:15000,own:'own',src:'Instagram',d:18},
+    {lot:'has',n:'Geely Coolray, 2023',list:1790000,sold:1760000,buy:0,cost:0,own:'com',src:'Сайт',d:20},
+    {lot:'has',n:'Volkswagen Polo, 2020',list:1290000,sold:1270000,buy:1110000,cost:15000,own:'own',src:'Instagram',d:24},
+    {lot:'has',n:'Mercedes-Benz S 500 W222, 2014',list:3990000,sold:3900000,buy:3480000,cost:70000,own:'own',src:'Instagram',d:28}
+  ],
+  /* расходы точек в месяц: пример, Али вводит свои */
+  exp: {kiz:{rent:120000,staff:180000,ads:30000,other:20000}, mhk:{rent:200000,staff:160000,ads:25000,other:15000}, has:{rent:80000,staff:120000,ads:15000,other:10000}},
   month: {kiz:{sold:9,leads:214,resp:11,shows:31}, mhk:{sold:6,leads:168,resp:24,shows:22}, has:{sold:12,leads:193,resp:7,shows:38}},
   today: {leads:23, shows:5},
   /* выкуп и расходы по своим машинам – только для экрана Али, пример */
@@ -52,12 +86,7 @@ window.LUX = {
     {q:'Camry до 2,9 млн', n:14, m:/camry/i}, {q:'Changan до 1,5 млн', n:22, m:/changan/i}, {q:'Prado', n:9, m:/prado/i},
     {q:'Lada до 900 тыс.', n:31, m:/lada/i}, {q:'Kia до 2 млн', n:12, m:/kia/i}, {q:'Mercedes E-класс', n:11, m:/e-класс|e 2|w21/i}, {q:'BMW X5', n:8, m:/x5/i}, {q:'Geely', n:10, m:/geely/i}, {q:'Hyundai', n:13, m:/hyundai/i}
   ],
-  leads: [
-    {id:'l1', lot:'mhk', who:'Покупатель, Каспийск', via:'WhatsApp', car:'s450', t:'Цена последняя какая? Обмен на Прадо интересен?', min:6, ai:'Ва алейкум ассалам! 6 800 000 ₽, машина дилерская, 120 000 км. Обмен рассматриваем. Какого года Прадо и какой пробег? Пришлите 4 фото, посчитаем доплату.'},
-    {id:'l2', lot:'has', who:'Покупатель, Грозный', via:'Instagram', car:'uniz', t:'Цена? Учёт какой?', min:2, ai:'1 400 000 ₽. Стоит на номерах Кыргызстана, новая, 600 км. Постановку на учёт посчитаем до сделки. Приедете посмотреть в Хасавюрт сегодня или завтра?'},
-    {id:'l3', lot:'kiz', who:'Покупатель, Дербент', via:'Сайт', car:'glc', t:'Записался на осмотр: завтра, 15:00', min:18, ai:''},
-    {id:'l4', lot:'kiz', who:'Покупатель, Тюмень', via:'Instagram', car:'l6', t:'До Тюмени сколько доставка?', min:41, ai:'Автовоз до Тюмени посчитаем сегодня. Напишите, пожалуйста, вам до двери или до стоянки?'}
-  ],
+  leads: [],
   offers: [
     {id:'o1', title:'Toyota Camry, 2021', km:'76 000 км', want:2350000, market:2850000, from:'Шиномонтаж «Пит-стоп», Кизилюрт', code:'PIT-07', img:'camry', lot:'kiz'},
     {id:'o2', title:'Kia Optima, 2018', km:'141 000 км', want:1350000, market:1640000, from:'Сайт, форма «Продать»', code:'', img:'optima', lot:'has'},
@@ -72,8 +101,7 @@ window.LUX = {
   events: [
     {t:8, lot:'has', k:'add', x:'Changan UNI-Z выставлена, 1 400 000 ₽'},
     {t:26, lot:'mhk', k:'show', x:'Показ: Mercedes-Benz S 450, пришёл покупатель из Каспийска'},
-    {t:54, lot:'kiz', k:'walk', x:'Утренний обход: 14 из 14 машин на месте'},
-    {t:71, lot:'mhk', k:'walk', x:'Утренний обход: 7 из 7 машин на месте'},
+    {t:54, lot:'kiz', k:'add', x:'Geely Atlas выставлен, 1 960 000 ₽'},
     {t:96, lot:'has', k:'price', x:'Lexus LX 570: менеджер просит снизить цену на 130 000 ₽'},
     {t:1460, lot:'kiz', k:'sold', x:'Продана Mercedes-Benz S 500 W222 за 4 100 000 ₽, покупатель из Instagram'}
   ]
