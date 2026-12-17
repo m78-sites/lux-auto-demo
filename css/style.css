@@ -45,7 +45,7 @@ h3{font-weight:400;font-size:19px;line-height:1.3}
 
 /* вывеска */
 .sign{display:inline-flex;align-items:baseline;padding:8px 15px 8px 13px;background:#141518;border:1px solid rgba(255,255,255,.1);border-radius:6px;font:700 17px/1 var(--f);letter-spacing:.02em}
-.sign b{font-weight:700;color:var(--red)} .sign i{font-style:normal;color:#fff}
+.sign b{font-weight:700;color:#ff3d41} .sign i{font-style:normal;color:#fff}
 .sign b,.sign i{text-shadow:0 0 14px currentColor}
 @media (prefers-reduced-motion:no-preference){.sign b{animation:lit 1.5s .25s both}.sign i{animation:lit 1.2s .7s both}@keyframes lit{0%{opacity:.16}22%{opacity:.9}28%{opacity:.25}46%{opacity:1}52%{opacity:.55}100%{opacity:1}}}
 
@@ -183,7 +183,7 @@ html.lock .roles{display:none}
 @media (max-width:430px){.roles a{padding:0 11px;font-size:14px}}
 
 /* ───────── кабинеты ───────── */
-.cab{background:linear-gradient(180deg,var(--l-top),var(--l-bot)) fixed;color:var(--l-text)} .cab .w{max-width:1100px}
+.cab{background:#dcdfe3 linear-gradient(180deg,var(--l-top),var(--l-bot)) fixed;color:var(--l-text)} .cab .w{max-width:1100px}
 .cab-top{background:linear-gradient(180deg,#2a2d32,#16171a);color:#eceef1;padding:14px 0 20px} @media (min-width:760px){.cab-top{border-radius:0 0 30px 30px;max-width:1136px;margin:0 auto}}
 .cab-top .r{display:flex;align-items:center;gap:12px} .cab-top img{height:32px;width:auto} .cab-top .sp{flex:1} .cab-top h1{font-size:clamp(24px,6.5vw,36px);margin-top:18px} .cab-top p{color:var(--d-muted);font-size:14.5px;margin-top:6px}
 .who{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--d-muted)}
